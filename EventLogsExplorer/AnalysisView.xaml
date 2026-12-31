@@ -1,0 +1,104 @@
+<UserControl x:Class="EventLogsExplorer.AnalysisView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#F1F5F9" FontFamily="Segoe UI" FontSize="15">
+    <Grid Margin="28">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,18">
+            <TextBlock Text="Event Logs Explorer" FontSize="29" FontWeight="Bold" />
+            <TextBlock Text="Explore event log files or logs on this computer." Foreground="{StaticResource Muted}" Margin="0,4,0,0" />
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280" MinWidth="200" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="3*" MinWidth="280" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="2*" MinWidth="190" />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}" Margin="0" Padding="14">
+                <Grid x:Name="FiltersPanel">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <TextBlock Text="Filters" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <ScrollViewer x:Name="FilterScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Filter groups">
+                        <StackPanel Margin="0,0,4,0">
+                            <Expander Header="Event source" IsExpanded="True" FontWeight="SemiBold" Margin="0,0,0,14">
+                                <StackPanel Margin="0,8,0,0" TextBlock.FontWeight="Normal">
+                                    <TextBlock Text="Read from" />
+                                    <ComboBox x:Name="SourceModeCombo" Margin="0,0,0,8">
+                                        <ComboBoxItem Content="Event log file (.evtx)" />
+                                        <ComboBoxItem Content="Current computer" />
+                                    </ComboBox>
+                                    <StackPanel x:Name="EvtxSourcePanel">
+                                        <Button x:Name="BrowseButton" Style="{StaticResource ActionButton}" Content="Open .evtx..." Click="Browse_Click" />
+                                    </StackPanel>
+                                    <StackPanel x:Name="LiveLogPanel" Visibility="Collapsed">
+                                        <TextBlock Text="Computer log" />
+                                        <ComboBox x:Name="LiveLogCombo" Margin="0,0,0,6">
+                                            <ComboBoxItem Content="Application" />
+                                            <ComboBoxItem Content="System" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Expander>
+                            <Expander Header="Time range" IsExpanded="True" FontWeight="SemiBold" Margin="0,0,0,14">
+                                <StackPanel Margin="0,8,0,0" TextBlock.FontWeight="Normal">
+                                    <TextBlock Text="From date" /><DatePicker x:Name="FromDate" Height="40" SelectedDateFormat="Short" SelectedDateChanged="DateFiltersChanged" DateValidationError="DateValidationError" Margin="0,0,0,8" />
+                                    <TextBlock Text="From time (optional)" /><TextBox x:Name="FromTime" Height="40" Padding="6" VerticalContentAlignment="Center" TextChanged="FiltersChanged" Margin="0,0,0,8" />
+                                    <TextBlock Text="Through date" /><DatePicker x:Name="ThroughDate" Height="40" SelectedDateFormat="Short" SelectedDateChanged="DateFiltersChanged" DateValidationError="DateValidationError" Margin="0,0,0,8" />
+                                    <TextBlock Text="Through time (optional)" /><TextBox x:Name="ThroughTime" Height="40" Padding="6" VerticalContentAlignment="Center" TextChanged="FiltersChanged" Margin="0,0,0,8" />
+                                </StackPanel>
+                            </Expander>
+                            <Expander Header="Severity" IsExpanded="True" FontWeight="SemiBold" Margin="0,0,0,14">
+                                <StackPanel Margin="0,8,0,0" TextBlock.FontWeight="Normal">
+                                    <CheckBox x:Name="InformationCheck" Content="Information" Margin="0,0,0,8" Checked="FiltersChanged" Unchecked="FiltersChanged" />
+                                    <CheckBox x:Name="WarningCheck" Content="Warning" Margin="0,0,0,8" Checked="FiltersChanged" Unchecked="FiltersChanged" />
+                                    <CheckBox x:Name="ErrorCheck" Content="Error" Margin="0,0,0,8" Checked="FiltersChanged" Unchecked="FiltersChanged" />
+                                    <CheckBox x:Name="CriticalCheck" Content="Critical" Checked="FiltersChanged" Unchecked="FiltersChanged" />
+                                </StackPanel>
+                            </Expander>
+                            <Expander Header="Source &amp; event ID" IsExpanded="True" FontWeight="SemiBold" Margin="0,0,0,14">
+                                <StackPanel Margin="0,8,0,0" TextBlock.FontWeight="Normal">
+                                    <TextBlock Text="Source" /><TextBox x:Name="SourceText" Padding="6" TextChanged="FiltersChanged" Margin="0,0,0,8" />
+                                    <TextBlock Text="Event ID" /><TextBox x:Name="EventIdText" Padding="6" TextChanged="FiltersChanged" />
+                                </StackPanel>
+                            </Expander>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Button x:Name="ApplyButton" Grid.Row="2" Style="{StaticResource ActionButton}" Content="Apply filters" Background="#166534" Click="Apply_Click" Margin="0,12,0,0" />
+                </Grid>
+            </Border>
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                          Background="#CBD5E1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                          ToolTip="Drag to resize filters and events" AutomationProperties.Name="Resize filters and events" />
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                <TextBlock Text="Events" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <DataGrid x:Name="EventsGrid" Grid.Row="1" SelectionMode="Single" EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" SelectionChanged="EventsGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time" Binding="{Binding TimeCreated}" Width="180" />
+                        <DataGridTextColumn Header="Level" Binding="{Binding Level.Name}" Width="100" />
+                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*" MinWidth="100" />
+                        <DataGridTextColumn Header="Event ID" Binding="{Binding EventId}" Width="90" />
+                        <DataGridTextColumn Header="Record ID" Binding="{Binding RecordId}" Width="100" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button x:Name="LoadOlderButton" Grid.Row="2" Style="{StaticResource ActionButton}" Content="Load 250 older events" HorizontalAlignment="Right" Margin="0,10,0,0" IsEnabled="False" Click="LoadOlder_Click" />
+                <TextBlock x:Name="StatusText" Grid.Row="3" Foreground="{StaticResource Muted}" Margin="0,8,0,0" TextWrapping="Wrap" Text="Choose an event source to begin." />
+            </Grid>
+            <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                          Background="#CBD5E1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                          ToolTip="Drag to resize events and details" AutomationProperties.Name="Resize events table and details" />
+            <Grid Grid.Column="4">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,8">
+                    <Button x:Name="CopyDetailsButton" DockPanel.Dock="Right" Style="{StaticResource ActionButton}" Content="Copy text" Padding="10,4" MinHeight="32" IsEnabled="False" Click="CopyDetails_Click" ToolTip="Copy the full event details" />
+                    <TextBlock Text="Event details" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </DockPanel>
+                <TextBox x:Name="DetailsText" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="10" />
+            </Grid>
+        </Grid>
+        <TextBlock x:Name="SelectedSourceText" Grid.Row="2" Text="No event source selected" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>

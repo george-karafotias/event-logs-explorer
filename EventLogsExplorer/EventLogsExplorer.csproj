@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks Condition="'$(Configuration)' != 'Store'">net48;net10.0-windows</TargetFrameworks>
+    <TargetFramework Condition="'$(Configuration)' == 'Store'">net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers Condition="'$(Configuration)' == 'Store'">win-x86;win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(Configuration)' == 'Store' and '$(Platform)' == 'x86'">win-x86</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Configuration)' == 'Store' and '$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <SelfContained Condition="'$(Configuration)' == 'Store'">true</SelfContained>
+    <PublishSelfContained Condition="'$(Configuration)' == 'Store'">true</PublishSelfContained>
+    <PublishSingleFile Condition="'$(Configuration)' == 'Store'">false</PublishSingleFile>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EventLogParser\EventLogParser.csproj" />
+  </ItemGroup>
+
+</Project>

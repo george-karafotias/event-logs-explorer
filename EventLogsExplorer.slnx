@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="EventLogParser/EventLogParser.csproj" Id="bd49d97f-5dee-4d46-9c61-44fb7cd5393c" />
+  <Project Path="EventLogsExplorer.Package/EventLogsExplorer.Package.wapproj" Type="c7167f0d-bc9f-4e6e-afe1-012c56b48db5" Id="e0bc66b1-b9b2-4d77-ac1e-302389903313">
+    <Platform Solution="*|Any CPU" Project="x64" />
+    <Deploy />
+  </Project>
+  <Project Path="EventLogsExplorer/EventLogsExplorer.csproj" />
+</Solution>

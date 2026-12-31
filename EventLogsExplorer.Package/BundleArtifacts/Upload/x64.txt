@@ -1,0 +1,2 @@
+MainPackage=C:\Users\geoka\source\repos\EventLogsExplorer\EventLogsExplorer.Package\bin\x64\Store\Upload\EventLogsExplorer.Package_1.0.0.0_x64_Store.msix
+SymbolPackage=C:\Users\geoka\source\repos\EventLogsExplorer\EventLogsExplorer.Package\bin\x64\Store\Upload\EventLogsExplorer.Package_1.0.0.0_Store\EventLogsExplorer.Package_1.0.0.0_x64_Store.appxsym

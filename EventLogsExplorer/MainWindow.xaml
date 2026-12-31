@@ -1,0 +1,8 @@
+﻿<Window x:Class="EventLogsExplorer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:EventLogsExplorer"
+        Title="Event Logs Explorer" Width="1280" Height="850" MinWidth="900" MinHeight="650"
+        Background="#F1F5F9" FontFamily="Segoe UI" FontSize="15">
+    <local:AnalysisView />
+</Window>
